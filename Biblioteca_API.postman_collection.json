@@ -1,0 +1,390 @@
+{
+  "info": {
+    "_postman_id": "biblioteca-api-collection",
+    "name": "Biblioteca API",
+    "description": "Colección de requests para probar la API de la Biblioteca",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Obtener Token JWT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"testpassword123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/token/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "token", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Libros",
+      "item": [
+        {
+          "name": "Listar todos los libros",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/libros/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", ""]
+            }
+          }
+        },
+        {
+          "name": "Ver detalle de un libro",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/libros/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Libros disponibles",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/libros/disponibles/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", "disponibles", ""]
+            }
+          }
+        },
+        {
+          "name": "Buscar libros por título",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/libros/?search=Señor",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", ""],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "Señor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear un nuevo libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"El Quijote\",\n  \"subtitulo\": \"De la Mancha\",\n  \"isbn\": \"9788445070086\",\n  \"autor\": 1,\n  \"categoria\": 1,\n  \"editorial\": \"Alianza Editorial\",\n  \"fecha_publicacion\": \"1605-01-16\",\n  \"paginas\": 1072,\n  \"idioma\": \"Español\",\n  \"descripcion\": \"Las aventuras de un hidalgo que pierde la cordura leyendo libros de caballerías\",\n  \"stock\": 5,\n  \"estado\": \"disponible\",\n  \"precio\": \"29.99\",\n  \"valoracion\": 4.8\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/libros/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", ""]
+            }
+          }
+        },
+        {
+          "name": "Actualizar stock de un libro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cantidad\": 3\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/libros/1/actualizar_stock/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "libros", "1", "actualizar_stock", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Autores",
+      "item": [
+        {
+          "name": "Listar todos los autores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/autores/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "autores", ""]
+            }
+          }
+        },
+        {
+          "name": "Ver detalle de un autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/autores/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "autores", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Ver libros de un autor",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/autores/1/libros/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "autores", "1", "libros", ""]
+            }
+          }
+        },
+        {
+          "name": "Crear un nuevo autor",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Miguel\",\n  \"apellido\": \"de Cervantes\",\n  \"fecha_nacimiento\": \"1547-09-29\",\n  \"pais_origen\": \"España\",\n  \"biografia\": \"Escritor español del Siglo de Oro\",\n  \"foto\": \"\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/autores/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "autores", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categorías",
+      "item": [
+        {
+          "name": "Listar todas las categorías",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/categorias/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "categorias", ""]
+            }
+          }
+        },
+        {
+          "name": "Ver detalle de una categoría",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/categorias/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "categorias", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Crear una nueva categoría",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Romance\",\n  \"descripcion\": \"Libros de romance y amor\",\n  \"activo\": true\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/categorias/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "categorias", ""]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Préstamos",
+      "item": [
+        {
+          "name": "Listar todos los préstamos",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/prestamos/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "prestamos", ""]
+            }
+          }
+        },
+        {
+          "name": "Ver detalle de un préstamo",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:8000/api/prestamos/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "prestamos", "1", ""]
+            }
+          }
+        },
+        {
+          "name": "Crear un nuevo préstamo",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"libro\": 2,\n  \"usuario\": 1,\n  \"notas\": \"Préstamo para lectura personal\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/prestamos/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "prestamos", ""]
+            }
+          }
+        },
+        {
+          "name": "Devolver un libro",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer "
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha_devolucion_real\": \"2026-03-10\",\n  \"estado\": \"entregado\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/prestamos/1/",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8000",
+              "path": ["api", "prestamos", "1", ""]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
